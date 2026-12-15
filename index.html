@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="The Creepypasta Files — an unauthorized archive of internet folklore, anomalous entities, and cursed files.">
+  <title>The Creepypasta Files — Unauthorized Archive Access</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="crt" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="topline"><span>UNAUTHORIZED ACCESS DETECTED</span><span class="topline-right"><i class="live-dot"></i> ARCHIVE NODE: 07 / OFFLINE MODE</span></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="The Creepypasta Files home">
+      <span class="brand-mark">CF<span>_</span></span>
+      <span class="brand-name">THE CREEPYPASTA <b>FILES</b><small>PARANORMAL RECORDS DIVISION</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home" class="nav-link active" data-page="home">Home</a>
+      <a href="#entities" class="nav-link" data-page="entities">Entity Database</a>
+      <a href="#wallpapers" class="nav-link" data-page="wallpapers">Wallpaper Vault</a>
+      <a href="#audio" class="nav-link" data-page="audio">Audio Archive</a>
+      <a href="#classified" class="nav-link" data-page="classified">Classified Files</a>
+      <a href="#about" class="nav-link" data-page="about">About</a>
+    </nav>
+    <div class="access-status"><span class="status-light"></span><span>RESTRICTED</span></div>
+  </header>
+
+  <main>
+    <section class="page active" id="home" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="hero-backdrop" aria-hidden="true"><div class="moon"></div><div class="forest forest-back"></div><div class="forest forest-front"></div></div>
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-line"></span> DIGITAL ANOMALY ARCHIVE <span class="eyebrow-line"></span></div>
+          <p class="hero-overline">[ CLASSIFICATION: █████████ ]</p>
+          <h1 id="hero-title" data-glitch="THE CREEPYPASTA FILES">THE CREEPYPASTA<br><span>FILES</span></h1>
+          <p class="hero-subtitle">UNAUTHORIZED ARCHIVE ACCESS</p>
+          <p class="hero-copy">Some stories should stay stories.<br>Someone saved the files anyway.</p>
+          <a class="button button-primary enter-button" href="#entities"><span class="button-icon">▶</span> ENTER THE ARCHIVE <span class="button-arrow">↗</span></a>
+          <div class="hero-warning"><span class="warning-symbol">⚠</span><span>WARNING: CONTENTS MAY CAUSE DISTRESS, PARANOIA, OR UNWANTED ATTENTION.</span></div>
+        </div>
+        <div class="hero-coordinate">51°30'26.4"N &nbsp; 0°07'39.0"W<br>DO NOT APPROACH THE TREE LINE</div>
+        <div class="hero-index">FIG. 01 — SIGNAL LOSS / 03:17 AM</div>
+        <div class="hero-scroll"><span></span> SCROLL TO INVESTIGATE</div>
+      </div>
+
+      <div class="ticker"><div class="ticker-track"><span>⚠ SIGNAL LOST IN SECTOR 04</span><span>DO NOT OPEN THE ATTACHED IMAGE</span><span>SUBJECT IS NOT IN THE ROOM</span><span>⚠ SIGNAL LOST IN SECTOR 04</span><span>DO NOT OPEN THE ATTACHED IMAGE</span><span>SUBJECT IS NOT IN THE ROOM</span></div></div>
+
+      <div class="content-wrap home-content">
+        <div class="section-heading">
+          <div><p class="eyebrow eyebrow-left">01 / RECENTLY FLAGGED</p><h2>ACTIVE <span class="red">CASE FILES</span></h2></div>
+          <a href="#entities" class="text-link">VIEW ALL RECORDS <span>↗</span></a>
+        </div>
+        <div class="case-grid" id="home-cases"></div>
+        <div class="transmission">
+          <span class="transmission-label">INCOMING TRANSMISSION <i class="blink">●</i></span>
+          <p>“If you found this archive, then it found you first.”</p>
+          <span class="transmission-source">— UNSIGNED MESSAGE / RECEIVED 03:17:08</span>
+        </div>
+        <div class="home-bottom-grid">
+          <a class="portal-card" href="#wallpapers"><span class="portal-icon">▧</span><span><b>WALLPAPER VAULT</b><small>VISUAL EVIDENCE / 11 FILES</small></span><i>↗</i></a>
+          <a class="portal-card" href="#audio"><span class="portal-icon">♫</span><span><b>AUDIO ARCHIVE</b><small>THEME COLLECTION / 10 TRACKS</small></span><i>↗</i></a>
+          <a class="portal-card" href="#classified"><span class="portal-icon">▤</span><span><b>CLASSIFIED FILES</b><small>ACCESS LEVEL 04 REQUIRED</small></span><i>↗</i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="entities" aria-labelledby="entities-title">
+      <div class="page-banner"><div class="content-wrap"><p class="eyebrow eyebrow-left">02 / INDEX OF ANOMALOUS PERSONS</p><h1 id="entities-title">ENTITY <span class="red">DATABASE</span></h1><p>Eight requested entities plus two selected archive subjects.</p><div class="breadcrumb">ARCHIVE <span>/</span> PERSONNEL OF INTEREST <span>/</span> <b>SUBJECT INDEX</b></div></div></div>
+      <div class="content-wrap page-content">
+        <div class="database-toolbar"><div class="search-wrap"><span>⌕</span><input id="entity-search" type="search" placeholder="Search subject, ability, or incident..." aria-label="Search entity database"></div><div class="filter-wrap"><label for="threat-filter">THREAT LEVEL</label><select id="threat-filter"><option value="all">ALL CLASSIFICATIONS</option><option value="critical">CRITICAL</option><option value="high">HIGH</option><option value="elevated">ELEVATED</option></select></div><span class="record-count" id="record-count">10 RECORDS</span></div>
+        <div class="entity-grid" id="entity-grid"></div>
+        <div class="database-note"><span>!</span> All records are assembled from unverified accounts. Do not attempt contact, replication, or invocation.</div>
+      </div>
+    </section>
+
+    <section class="page" id="wallpapers" aria-labelledby="wallpapers-title">
+      <div class="page-banner"><div class="content-wrap"><p class="eyebrow eyebrow-left">03 / RECOVERED VISUAL EVIDENCE</p><h1 id="wallpapers-title">WALLPAPER <span class="red">VAULT</span></h1><p>Images recovered from devices with no known owner.</p><div class="breadcrumb">ARCHIVE <span>/</span> MEDIA RECOVERY <span>/</span> <b>IMAGE VAULT</b></div></div></div>
+      <div class="content-wrap page-content">
+        <div class="vault-toolbar"><div class="category-tabs" id="wallpaper-categories"><button class="filter-chip selected" data-category="all">ALL FILES <span>11</span></button><button class="filter-chip" data-category="digital">DIGITAL <span>04</span></button><button class="filter-chip" data-category="apparition">APPARITIONS <span>02</span></button><button class="filter-chip" data-category="characters">CHARACTERS <span>05</span></button></div><span class="micro-label">11 USER-SUPPLIED WALLPAPERS</span></div>
+        <div class="wallpaper-grid" id="wallpaper-grid"></div>
+        <p class="vault-disclaimer"><span class="red">!</span> The vault includes eleven user-supplied wallpapers. All previews and downloads are local project assets.</p>
+      </div>
+    </section>
+
+    <section class="page" id="audio" aria-labelledby="audio-title">
+      <div class="page-banner"><div class="content-wrap"><p class="eyebrow eyebrow-left">04 / SIGNALS, VOICES & RECOVERED FREQUENCIES</p><h1 id="audio-title">AUDIO <span class="red">ARCHIVE</span></h1><p>Load your theme tracks locally; audio never leaves your device.</p><div class="breadcrumb">ARCHIVE <span>/</span> MEDIA RECOVERY <span>/</span> <b>AUDIO LOGS</b></div></div></div>
+      <div class="content-wrap page-content audio-layout">
+        <div class="audio-player">
+          <div class="player-top"><span class="micro-label">ISOLATED PLAYBACK TERMINAL</span><span class="audio-live"><i class="live-dot"></i> <span id="player-state">STANDBY</span></span></div>
+          <div class="visualizer" id="visualizer" aria-hidden="true"><div class="visualizer-grid"></div><div class="waveform" id="waveform"></div><span class="visualizer-readout">SIGNAL: <b id="signal-readout">—</b></span><span class="visualizer-time" id="visualizer-time">00:00 / --:--</span></div>
+          <p class="track-kicker">NOW PLAYING / RECOVERED THEME</p><h2 id="track-title">NO SIGNAL</h2><p id="track-subtitle" class="track-subtitle">SELECT A FILE TO BEGIN PLAYBACK</p>
+          <div class="player-progress"><span id="progress-fill"></span></div>
+          <div class="player-controls"><button id="prev-track" aria-label="Previous track">⏮</button><button id="play-track" class="play-button" aria-label="Play audio">▶</button><button id="next-track" aria-label="Next track">⏭</button><span class="control-spacer"></span><button id="mute-track" aria-label="Toggle mute">◖))</button><span class="volume-bar"><i></i></span></div>
+          <label class="button button-primary load-themes" for="theme-files">LOAD THEME FILES <span>＋</span></label>
+          <input id="theme-files" type="file" accept=".mp3,audio/mpeg,.mp4,audio/mp4,video/mp4" multiple hidden>
+          <button id="background-toggle" class="button button-primary background-toggle" type="button" aria-pressed="false">♫ SET BACKGROUND MUSIC</button>
+          <input id="background-file" type="file" accept=".mp3,audio/mpeg" hidden>
+          <audio id="theme-audio" preload="metadata" hidden></audio>
+          <audio id="background-audio" preload="metadata" loop hidden></audio>
+          <p id="background-status" class="background-status">Click SET BACKGROUND MUSIC and choose “Sonic exe music ost - Data Select.mp3”. It pauses when a character theme starts; the file stays on your device.</p>
+          <p class="audio-disclaimer">Choose the MP3 or MP4 theme files from your device to play them here. The songs stay in your browser and are not bundled with or uploaded by this site.</p>
+        </div>
+        <div class="playlist-panel"><div class="playlist-heading"><div><p class="eyebrow eyebrow-left">YOUR THEME COLLECTION</p><h3>THEME <span class="red">INDEX</span></h3></div><span class="micro-label">10 TRACKS</span></div><div class="playlist" id="playlist"></div><div class="playlist-footer"><span>LOCAL MP3 / MP4 PLAYBACK</span><span>FILES NEVER LEAVE YOUR DEVICE</span></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="classified" aria-labelledby="classified-title">
+      <div class="page-banner"><div class="content-wrap"><p class="eyebrow eyebrow-left">05 / EYES ONLY — CLEARANCE LEVEL 04</p><h1 id="classified-title">CLASSIFIED <span class="red">FILES</span></h1><p>Declassified records are incomplete. Some are incomplete on purpose.</p><div class="breadcrumb">ARCHIVE <span>/</span> INTERNAL AFFAIRS <span>/</span> <b>RESTRICTED MATERIAL</b></div></div></div>
+      <div class="content-wrap page-content classified-layout">
+        <div class="clearance-stamp"><span>RESTRICTED</span><small>UNAUTHORIZED DISCLOSURE IS PROHIBITED</small></div>
+        <div class="classified-grid">
+          <article class="document-card"><div class="document-head"><span>MEMO 04-██-17</span><span class="doc-seal">CF / O</span></div><p class="doc-type">INTERNAL INCIDENT REPORT</p><h3>THE MIDNIGHT UPLOAD</h3><p>At 03:17 UTC, an unregistered terminal accessed a directory that had been air-gapped since 2009. The terminal returned no hardware serial. A single image was found in the outgoing queue.</p><p class="redacted-copy">“The operator insists the reflection was <span class="redacted">looking at him</span> looking back. There was no operator assigned to that terminal.”</p><div class="document-foot">STATUS: SEALED <span>FILED: 10 / 31 / 20██</span></div></article>
+          <article class="document-card"><div class="document-head"><span>FIELD NOTES / 7A</span><span class="doc-seal">CF / O</span></div><p class="doc-type">EVIDENCE CHAIN — FRAGMENT</p><h3>UNLISTED CASSETTE</h3><p>Recovered from a vacant residence scheduled for demolition. The tape contains 11 minutes of room tone, followed by a voice matching the recording technician.</p><p class="redacted-copy">“At 00:11:42 the voice says <span class="redacted">your name</span>. The technician had not provided one.”</p><div class="document-foot">STATUS: UNDER REVIEW <span>ITEM: T-██-03</span></div></article>
+          <article class="document-card document-locked" id="locked-record"><div class="document-head"><span>FILE 00-000</span><span class="doc-seal">CF / ?</span></div><p class="doc-type">UNREGISTERED / NO AUTHORIZATION</p><h3>▧▧▧▧▧▧▧▧</h3><div class="lock-block"><span>⌑</span><b>RECORD LOCKED</b><small>REQUIRES CLEARANCE LEVEL 05</small></div><button class="unlock-button" id="unlock-record">REQUEST ACCESS <span>↗</span></button><div class="document-foot">STATUS: <span class="red">WATCHING</span> <span>FILED: ? ? / ??</span></div></article>
+          <article class="document-card"><div class="document-head"><span>ADDENDUM / 13-C</span><span class="doc-seal">CF / O</span></div><p class="doc-type">ARCHIVE MAINTENANCE LOG</p><h3>DO NOT DELETE THIS FILE</h3><p>Recurring filesystem errors have been reported by staff attempting to remove this record. Deleted copies reappear at the root of the archive at 03:17.</p><p class="redacted-copy">“If the file is open, close it. If it is closed, <span class="redacted">do not open it</span>.”</p><div class="document-foot">STATUS: ACTIVE <span>AUTHOR: ████████</span></div></article>
+        </div>
+        <div class="classified-bottom"><span>END OF VISIBLE RECORD</span><span class="blink">▌</span><span>THERE ARE <b>OTHER</b> FILES.</span></div>
+        <button class="secret-link" id="secret-link" aria-label="Access hidden file">.</button>
+      </div>
+    </section>
+
+    <section class="page" id="about" aria-labelledby="about-title">
+      <div class="page-banner"><div class="content-wrap"><p class="eyebrow eyebrow-left">06 / ARCHIVE CHARTER</p><h1 id="about-title">ABOUT <span class="red">THE FILES</span></h1><p>A record of the stories that learned how to spread.</p><div class="breadcrumb">ARCHIVE <span>/</span> ADMINISTRATION <span>/</span> <b>MISSION BRIEF</b></div></div></div>
+      <div class="content-wrap page-content about-layout">
+        <div class="about-intro"><span class="about-emblem">CF</span><div><p class="eyebrow eyebrow-left">PARANORMAL RECORDS DIVISION / EST. 2009</p><h2>THE INTERNET <span class="red">REMEMBERS.</span></h2><p class="about-lede">The Creepypasta Files is a fictional, fan-made archive documenting the folklore, urban legends, and digital horror stories that shaped a generation of internet storytelling.</p></div></div>
+        <div class="about-panels"><article><span class="panel-number">01</span><h3>OUR PURPOSE</h3><p>Preserve the stories, trace how they change, and document the cultural artifacts that outlive their original posts. Every record here is presented as an immersive work of fiction.</p></article><article><span class="panel-number">02</span><h3>THE ARCHIVE</h3><p>All eight requested entities are documented alongside two selected subjects, seven supplied artworks, four generated placeholders, and the six-track theme collection. No real paranormal claims are made.</p></article><article><span class="panel-number">03</span><h3>FIELD PROTOCOL</h3><p>Explore at your own pace. Theme audio plays from files you select on your device; no login, tracking, or audio upload is used.</p></article></div>
+        <div class="about-quote"><span>“</span><p>A story survives because someone remembers it.<br>A file survives because someone forgot to delete it.</p><small>— ARCHIVE MOTTO / UNVERIFIED ATTRIBUTION</small></div>
+        <div class="about-meta"><span>BUILD: STATIC / NO BACKEND</span><span>ASSETS: SUPPLIED ART / LOCAL AUDIO</span><span>LAST KNOWN UPDATE: 20██.10.31</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><a class="footer-brand" href="#home">CF<span>_</span> <b>THE CREEPYPASTA FILES</b></a><span>FICTIONAL ARCHIVE / NO REAL ANOMALIES CLAIMED</span><span class="footer-right">© ARCHIVE NODE 07 — ACCESS LOGGED</span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal" id="wallpaper-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden><div class="modal-backdrop" data-close-modal></div><div class="modal-content" id="modal-content"><button class="modal-close" data-close-modal aria-label="Close preview">×</button><div class="modal-art" id="modal-art"></div><div class="modal-caption"><div><span class="micro-label" id="modal-kicker">RECOVERED IMAGE / PREVIEW</span><h2 id="modal-title"></h2></div><button id="modal-download" class="button button-primary">DOWNLOAD ART ↓</button></div><div class="character-story" id="character-story" hidden><p id="character-story-text"></p><p class="story-incident"><small>KNOWN INCIDENT</small><span id="story-incident"></span></p><div class="story-facts"><div class="story-fact"><small>ALIAS</small><b id="story-alias"></b></div><div class="story-fact"><small>FIRST APPEARANCE</small><b id="story-appearance"></b></div><div class="story-fact"><small>THREAT LEVEL</small><b id="story-threat"></b></div><div class="story-fact"><small>STATUS</small><b id="story-status"></b></div></div><div class="story-theme"><div><small>THEME TRACKS</small><b id="story-theme-name"></b><select id="modal-theme-select" aria-label="Choose a character theme track" hidden></select></div><button id="modal-play-theme" class="button button-primary" hidden>▶ PLAY THEME</button></div></div></div></div>
+</body>
+</html>
