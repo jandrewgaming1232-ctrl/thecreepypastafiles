@@ -1,1 +1,1 @@
-Beware of the secrets inside open at your own risk 
+Beware of the secrets within open at your own risk 
