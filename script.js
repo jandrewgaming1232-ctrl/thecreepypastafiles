@@ -581,6 +581,19 @@ setInterval(()=>{
     setTimeout(()=>title.classList.remove("glitching"),500);
   }
 },6200);
+function scheduleStaticCorruption(first=false){
+  const delay=first?4500+Math.random()*6000:9000+Math.random()*18000;
+  setTimeout(()=>{
+    if(document.visibilityState==="visible"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      document.body.classList.remove("static-corruption");
+      void document.body.offsetWidth;
+      document.body.classList.add("static-corruption");
+      setTimeout(()=>document.body.classList.remove("static-corruption"),500);
+    }
+    scheduleStaticCorruption();
+  },delay);
+}
+scheduleStaticCorruption(true);
 
 renderHome();
 renderEntities();
