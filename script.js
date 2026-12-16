@@ -98,6 +98,14 @@ function pauseBackgroundMusic(){
   backgroundAudio.pause();
   updateBackgroundControl();
 }
+function resumeBackgroundMusic(){
+  if(!backgroundAudio.src)return;
+  backgroundAudio.play().then(updateBackgroundControl).catch(error=>{
+    updateBackgroundControl();
+    console.error("Could not resume background music.",error);
+    notify("BACKGROUND MUSIC COULD NOT BE RESUMED.");
+  });
+}
 async function loadBackgroundMusic(file){
   if(!file)return;
   stopAudio();
@@ -316,7 +324,7 @@ function playTrack(index){
   if(index<0)index=themes.length-1;
   if(index>=themes.length)index=0;
   pauseBackgroundMusic();
-  if(audio.src&&currentTrack===index&&!audio.paused){stopAudio();return}
+  if(audio.src&&currentTrack===index&&!audio.paused){stopAudio();resumeBackgroundMusic();return}
   currentTrack=index;
   const track=themes[index], file=themeFiles.get(index);
   const character=entities.find(entity=>entity.id===track.characterId);
@@ -459,6 +467,7 @@ function setupNavigation(){
 }
 
 document.addEventListener("click",event=>{
+  if(event.target.closest(".enter-button"))playArchiveLaugh();
   const openEntity=event.target.closest("[data-open-entity]");
   if(openEntity){
     event.preventDefault();
@@ -535,7 +544,7 @@ audio.addEventListener("loadedmetadata",()=>{
 audio.addEventListener("ended",()=>{
   const next=(currentTrack+1)%themes.length;
   if(themeFiles.has(next))playTrack(next);
-  else stopAudio();
+  else{stopAudio();resumeBackgroundMusic()}
 });
 $("#modal-download").addEventListener("click",event=>downloadWallpaper(event.currentTarget.dataset.download));
 $("#modal-theme-select").addEventListener("change",()=>{
