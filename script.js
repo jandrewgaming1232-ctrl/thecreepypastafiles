@@ -88,7 +88,7 @@ async function readSavedMusicFiles(){
 }
 function updateBackgroundControl(){
   const loaded=Boolean(backgroundAudio.src), playing=loaded&&!backgroundAudio.paused;
-  backgroundToggle.textContent=!loaded?"♫ SET BACKGROUND MUSIC":playing?"Ⅱ PAUSE BACKGROUND":"▶ RESUME BACKGROUND";
+  backgroundToggle.textContent=!loaded?"♫ SET BACKGROUND MUSIC":playing?"Ⅱ PAUSE BACKGROUND":"▶ PLAY BACKGROUND";
   backgroundToggle.setAttribute("aria-pressed",String(playing));
   $("#background-status").textContent=loaded
     ? `${playing?"LOOPING":"PAUSED"}: ${backgroundFileName} · ${backgroundFileSaved?"SAVED IN THIS BROWSER":"NOT SAVED"}`
@@ -138,6 +138,15 @@ function toggleBackgroundMusic(){
       notify("BACKGROUND MUSIC COULD NOT BE PLAYED. CHECK THAT THE FILE IS AN MP3.");
     });
   }else pauseBackgroundMusic();
+}
+function resumeBackgroundAfterGesture(){
+  if(!backgroundAudio.src||!backgroundAudio.paused)return;
+  backgroundAudio.play().then(()=>{
+    updateBackgroundControl();
+    notify("SAVED BACKGROUND MUSIC STARTED.");
+  }).catch(()=>{
+    updateBackgroundControl();
+  });
 }
 function artMarkup(item, extra=""){
   const visual=item.images[0]
@@ -255,6 +264,21 @@ async function restoreSavedMusic(){
     updatePlaylistFiles();
     const restored=savedThemeFiles.size+(backgroundFileSaved?1:0);
     if(restored)notify(`${restored} SAVED MUSIC FILE${restored===1?"":"S"} RESTORED FROM THIS BROWSER.`);
+    if(backgroundFileSaved){
+      backgroundAudio.play().then(updateBackgroundControl).catch(error=>{
+        updateBackgroundControl();
+        if(error.name==="NotAllowedError"){
+          notify("CLICK OR TAP THE PAGE TO START YOUR SAVED BACKGROUND MUSIC.");
+          document.addEventListener("pointerdown",event=>{
+            if(event.target.closest("#background-toggle"))return;
+            resumeBackgroundAfterGesture();
+          },{once:true});
+        }else{
+          console.error("Could not autoplay saved background music.",error);
+          notify("SAVED BACKGROUND MUSIC COULD NOT BE PLAYED. USE THE AUDIO ARCHIVE CONTROLS.");
+        }
+      });
+    }
   }catch(error){
     console.error("Could not restore saved music files.",error);
     $("#background-status").textContent="Could not access saved music in this browser. You can select the files again.";
