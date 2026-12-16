@@ -30,14 +30,18 @@ let toastTimer;
 let currentTrack = -1;
 const themeFiles = new Map();
 const themeUrls = new Map();
+const savedThemeFiles = new Set();
 const audio = $("#theme-audio");
 const backgroundAudio = $("#background-audio");
 const backgroundToggle = $("#background-toggle");
 const backgroundFileInput = $("#background-file");
 let backgroundAudioUrl="";
 let backgroundFileName="";
+let backgroundFileSaved=false;
 backgroundAudio.volume=.3;
 backgroundAudio.loop=true;
+const musicDatabaseName="creepypasta-files-music";
+let musicDatabasePromise;
 const laughAudio = new Audio("assets/audio/sonic-exe-laugh.mp3");
 laughAudio.preload="auto";
 laughAudio.volume=.45;
@@ -49,34 +53,79 @@ function notify(message){
   clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>toast.classList.remove("show"),3600);
 }
+function openMusicDatabase(){
+  if(!("indexedDB" in window))return Promise.reject(new Error("This browser does not support local music storage."));
+  if(!musicDatabasePromise){
+    musicDatabasePromise=new Promise((resolve,reject)=>{
+      const request=indexedDB.open(musicDatabaseName,1);
+      request.onupgradeneeded=()=>{
+        if(!request.result.objectStoreNames.contains("music"))request.result.createObjectStore("music",{keyPath:"id"});
+      };
+      request.onsuccess=()=>resolve(request.result);
+      request.onerror=()=>reject(request.error||new Error("Could not open local music storage."));
+      request.onblocked=()=>reject(new Error("Local music storage is blocked by another open site tab."));
+    });
+  }
+  return musicDatabasePromise;
+}
+async function saveMusicFile(id,file){
+  const database=await openMusicDatabase();
+  await new Promise((resolve,reject)=>{
+    const transaction=database.transaction("music","readwrite");
+    transaction.objectStore("music").put({id,name:file.name,type:file.type,blob:file});
+    transaction.oncomplete=resolve;
+    transaction.onerror=()=>reject(transaction.error||new Error("Could not save this music file."));
+    transaction.onabort=()=>reject(transaction.error||new Error("Saving this music file was aborted."));
+  });
+}
+async function readSavedMusicFiles(){
+  const database=await openMusicDatabase();
+  return new Promise((resolve,reject)=>{
+    const request=database.transaction("music","readonly").objectStore("music").getAll();
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error||new Error("Could not read saved music files."));
+  });
+}
 function updateBackgroundControl(){
   const loaded=Boolean(backgroundAudio.src), playing=loaded&&!backgroundAudio.paused;
   backgroundToggle.textContent=!loaded?"♫ SET BACKGROUND MUSIC":playing?"Ⅱ PAUSE BACKGROUND":"▶ RESUME BACKGROUND";
   backgroundToggle.setAttribute("aria-pressed",String(playing));
   $("#background-status").textContent=loaded
-    ? `${playing?"LOOPING":"PAUSED"}: ${backgroundFileName} · LOCAL ONLY`
+    ? `${playing?"LOOPING":"PAUSED"}: ${backgroundFileName} · ${backgroundFileSaved?"SAVED IN THIS BROWSER":"NOT SAVED"}`
     : "Click SET BACKGROUND MUSIC and choose “Sonic exe music ost - Data Select.mp3”. It pauses when a character theme starts; the file stays on your device.";
 }
 function pauseBackgroundMusic(){
   backgroundAudio.pause();
   updateBackgroundControl();
 }
-function loadBackgroundMusic(file){
+async function loadBackgroundMusic(file){
   if(!file)return;
   stopAudio();
   backgroundAudio.pause();
   if(backgroundAudioUrl)URL.revokeObjectURL(backgroundAudioUrl);
   backgroundAudioUrl=URL.createObjectURL(file);
   backgroundFileName=file.name;
+  backgroundFileSaved=false;
   backgroundAudio.src=backgroundAudioUrl;
   backgroundAudio.load();
+  updateBackgroundControl();
   backgroundAudio.play().then(()=>{
     updateBackgroundControl();
-    notify("BACKGROUND MUSIC PLAYING IN A LOOP. CHARACTER THEMES WILL REPLACE IT.");
+    notify("BACKGROUND MUSIC PLAYING IN A LOOP. SAVING IT IN THIS BROWSER.");
   }).catch(()=>{
     updateBackgroundControl();
     notify("BACKGROUND MUSIC COULD NOT BE PLAYED. CHECK THAT THE FILE IS AN MP3.");
   });
+  try{
+    await saveMusicFile("background",file);
+    backgroundFileSaved=true;
+    updateBackgroundControl();
+    notify("BACKGROUND MUSIC SAVED IN THIS BROWSER.");
+  }catch(error){
+    console.error("Could not save background music.",error);
+    updateBackgroundControl();
+    notify("BACKGROUND MUSIC PLAYS FOR THIS VISIT, BUT COULD NOT BE SAVED IN THIS BROWSER.");
+  }
 }
 function toggleBackgroundMusic(){
   if(!backgroundAudio.src){
@@ -144,12 +193,13 @@ function updatePlaylistFiles(){
     const ready=themeFiles.has(index);
     const character=entities.find(entity=>entity.id===themes[index].characterId);
     item.classList.toggle("file-ready",ready);
-    $(".playlist-sub",item).textContent=`${themes[index].artist} / ${character.name} / ${ready?"READY":"LOAD FILE"}`;
-    if(ready&&index!==currentTrack)$(`[data-duration="${index}"]`).textContent="READY";
+    $(".playlist-sub",item).textContent=`${themes[index].artist} / ${character.name} / ${ready?(savedThemeFiles.has(index)?"SAVED":"READY"):"LOAD FILE"}`;
+    if(ready&&index!==currentTrack)$(`[data-duration="${index}"]`).textContent=savedThemeFiles.has(index)?"SAVED":"READY";
   });
 }
-function loadThemeFiles(files){
+async function loadThemeFiles(files){
   let matched=0;
+  const saves=[];
   for(const file of files){
     const fileName=file.name.toLowerCase();
     const index=themes.findIndex(track=>{
@@ -161,12 +211,54 @@ function loadThemeFiles(files){
     if(oldUrl)URL.revokeObjectURL(oldUrl);
     themeFiles.set(index,file);
     themeUrls.set(index,URL.createObjectURL(file));
+    savedThemeFiles.delete(index);
+    saves.push(saveMusicFile(`theme:${index}`,file).then(()=>{
+      savedThemeFiles.add(index);
+      updatePlaylistFiles();
+    }).catch(error=>{
+      console.error(`Could not save theme file ${file.name}.`,error);
+      return {index,error};
+    }));
     matched++;
   }
   updatePlaylistFiles();
-  if(matched)notify(`${matched} THEME FILE${matched===1?"":"S"} READY FOR LOCAL PLAYBACK.`);
-  else notify("NO MATCHING THEME FILES SELECTED. CHOOSE THE TRACK FILES LISTED IN THE ARCHIVE.");
   if(currentTrack>=0&&themeFiles.has(currentTrack))playTrack(currentTrack);
+  const saveResults=await Promise.all(saves);
+  const failedSaves=saveResults.filter(Boolean).length;
+  if(matched)notify(failedSaves
+    ? `${matched} THEME FILE${matched===1?"":"S"} READY; ${failedSaves} COULD NOT BE SAVED FOR NEXT TIME.`
+    : `${matched} THEME FILE${matched===1?"":"S"} SAVED IN THIS BROWSER.`);
+  else notify("NO MATCHING THEME FILES SELECTED. CHOOSE THE TRACK FILES LISTED IN THE ARCHIVE.");
+}
+async function restoreSavedMusic(){
+  try{
+    const records=await readSavedMusicFiles();
+    for(const record of records){
+      if(!(record.blob instanceof Blob))continue;
+      if(record.id==="background"){
+        backgroundFileName=record.name;
+        backgroundFileSaved=true;
+        backgroundAudioUrl=URL.createObjectURL(record.blob);
+        backgroundAudio.src=backgroundAudioUrl;
+        backgroundAudio.load();
+        backgroundAudio.pause();
+        updateBackgroundControl();
+        continue;
+      }
+      if(!record.id.startsWith("theme:"))continue;
+      const index=Number(record.id.slice("theme:".length));
+      if(!Number.isInteger(index)||index<0||index>=themes.length)continue;
+      themeFiles.set(index,record.blob);
+      themeUrls.set(index,URL.createObjectURL(record.blob));
+      savedThemeFiles.add(index);
+    }
+    updatePlaylistFiles();
+    const restored=savedThemeFiles.size+(backgroundFileSaved?1:0);
+    if(restored)notify(`${restored} SAVED MUSIC FILE${restored===1?"":"S"} RESTORED FROM THIS BROWSER.`);
+  }catch(error){
+    console.error("Could not restore saved music files.",error);
+    $("#background-status").textContent="Could not access saved music in this browser. You can select the files again.";
+  }
 }
 function playArchiveLaugh(){
   if(audio.muted)return;
@@ -462,3 +554,4 @@ renderEntities();
 renderWallpapers();
 renderPlaylist();
 setupNavigation();
+restoreSavedMusic();
